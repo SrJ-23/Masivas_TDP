@@ -639,11 +639,12 @@ def pagina_pendientes():
             else:
                 for idx, row in df_pendientes.iterrows():
                     with st.container(border=True):
-                        c1, c2, c3, c4 = st.columns([2, 2, 2, 1])
+                        c1, c2, c3, c4, c5 = st.columns([2, 2, 2 , 2, 1])
                         c1.write(f"**OLT:** {row['OLT/CMTS']}")
                         c2.write(f"**Inicio:** {row['Inicio de la Incidencia']}")
                         c3.write(f"**INC:** {row['INC']}")
-                        if c4.button("✏️ Editar", key=f"edit_{idx}"):
+                        c4.write(f"**USER:** {row['USER']}")
+                        if c5.button("✏️ Editar", key=f"edit_{idx}"):
                             st.session_state.edit_data = row.to_dict()
                             st.session_state.edit_row_index = idx + 2
                             cambiar_pagina('formulario')
@@ -773,7 +774,8 @@ def pagina_formulario():
                 f_dt(dt_wsp_fin) if estado == "CERRADO" else "", 
                 f_dt(dt_liq_fin) if estado == "CERRADO" else "",
                 n_liq, n_no_liq, causa, obs,
-                t_reg_pg, t_cie_pg, t_reg_tdp
+                t_reg_pg, t_cie_pg, t_reg_tdp,
+                st.session_state.get('user', 'Desconocido')
             ]
 
             sheet = conectar_google_sheets()
